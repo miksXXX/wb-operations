@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="Оптимизация операционных процессов Wildberries: сверки, отчёты, документы и ИИ-агенты. Диагностика одного процесса и пилот за 7–14 дней.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <title>Операционка WB без ручной рутины — Николай Гончаров</title>
+  <link rel="preload" href="./assets/fonts/noto-display-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/fonts/noto-sans-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="header-inner shell">
+      <a class="brand" href="#top" aria-label="Операционка WB — наверх">
+        <span class="brand-mark">О//WB</span>
+        <span class="brand-copy">ОПЕРАЦИОНКА<br>БЕЗ РУТИНЫ</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#pain">Боли</a>
+        <a href="#cases">Сценарии</a>
+        <a href="#diagnostic">Диагностика</a>
+        <a href="#pricing">Цены</a>
+      </nav>
+      <a class="button button-small" href="#contact" data-service="Диагностика процесса — 9 900 ₽">Разобрать процесс</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-dark" aria-labelledby="hero-title">
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> АВТОМАТИЗАЦИЯ ОПЕРАЦИОНКИ WILDBERRIES</p>
+          <h1 id="hero-title">РУЧНАЯ<br>ОПЕРАЦИОНКА<br><span>ЖРЁТ МАРЖУ</span></h1>
+          <p class="hero-lead">Менеджеры переносят заказы. Бухгалтер сверяет выписки. Собственник узнаёт прибыль постфактум. Найду один процесс, который выгодно автоматизировать, и запущу пилот за 7–14 дней.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact" data-service="Диагностика процесса — 9 900 ₽">Разобрать мой процесс</a>
+            <a class="text-link" href="#cases">Посмотреть сценарии <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-facts" aria-label="Условия первого разбора">
+            <li><strong>20 минут</strong><span>на первичный разбор</span></li>
+            <li><strong>1 процесс</strong><span>в каждом пилоте</span></li>
+            <li><strong>0 ₽</strong><span>за ненужную разработку</span></li>
+          </ul>
+        </div>
+
+        <div class="demo-wrap">
+          <p class="demo-caption">ИНТЕРАКТИВНЫЙ ПРИМЕР / СВЕРКА WB + БАНК</p>
+          <div class="operation-demo" id="operationDemo">
+            <div class="demo-topline">
+              <span class="mono">РЕЖИМ РАБОТЫ</span>
+              <span class="demo-state" id="demoState">ДО АВТОМАТИЗАЦИИ</span>
+            </div>
+            <div class="demo-stage">
+              <div class="phase phase-before" id="phaseBefore">
+                <p class="phase-label">ДО / ФАЙЛЫ И РУЧНАЯ СВЕРКА</p>
+                <div class="file-row offset-a"><span>Акт_WB_октябрь.xlsx</span><small>1 файл</small></div>
+                <div class="file-row offset-b"><span>Выписка_банк.txt</span><small>2 формат</small></div>
+                <div class="file-row offset-c"><span>Сверка_новая_2.xlsx</span><small>3 файл</small></div>
+                <div class="file-row offset-d error-row"><span>Поиск разницы построчно</span><small>вручную</small></div>
+              </div>
+              <div class="phase phase-after" id="phaseAfter" aria-hidden="true">
+                <p class="phase-label">ПОСЛЕ / ОДИН РАБОЧИЙ РЕЕСТР</p>
+                <div class="file-row result-row"><span>Совпадения отмечены</span><small>готово</small></div>
+                <div class="file-row result-row"><span>Разбитые платежи собраны</span><small>готово</small></div>
+                <div class="file-row result-row warning-row"><span>Расхождения с исходными строками</span><small>проверить</small></div>
+                <div class="file-row result-row"><span>Бухгалтер проверяет исключения</span><small>контроль</small></div>
+              </div>
+              <button class="demo-switch" id="demoToggle" type="button" aria-pressed="false" aria-label="Показать результат после автоматизации">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="demo-status" id="demoStatus" role="status">Данные разрознены. Человек ищет каждое несовпадение сам.</p>
+          </div>
+          <p class="demo-note">Нажмите на стрелку — покажу результат пилота</p>
+        </div>
+      </div>
+      <div class="hero-ticker" aria-hidden="true">
+        <span>СВЕРКИ</span><i></i><span>ОТЧЁТЫ</span><i></i><span>ДОКУМЕНТЫ</span><i></i><span>ЗАЯВКИ</span><i></i><span>ИИ-АГЕНТЫ</span>
+      </div>
+    </section>
+
+    <section class="pain section-light" id="pain" aria-labelledby="pain-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <p class="eyebrow dark">ЧТО СЪЕДАЕТ РЕСУРС</p>
+          <h2 id="pain-title">Дорого не внедрение.<br>Дорого повторять одно и то же каждый день.</h2>
+        </div>
+        <div class="pain-list">
+          <article class="pain-row">
+            <h3>Отчёты собираются по кабинетам и папкам</h3>
+            <p>Пока несколько выгрузок превратились в одну таблицу, данные успели устареть.</p>
+            <span class="pain-tag">ПОТЕРЯ ВРЕМЕНИ</span>
+          </article>
+          <article class="pain-row">
+            <h3>Банк и WB не сходятся</h3>
+            <p>Платежи разбиты, удержания смешаны. Причину разницы ищут вручную по исходным строкам.</p>
+            <span class="pain-tag">ПОТЕРЯ КОНТРОЛЯ</span>
+          </article>
+          <article class="pain-row">
+            <h3>Люди переносят данные между системами</h3>
+            <p>Заказы, остатки, документы. Вместе с ручным переносом приходят ошибки и пропущенные операции.</p>
+            <span class="pain-tag">РИСК ОШИБОК</span>
+          </article>
+          <article class="pain-row">
+            <h3>Оборот виден, а маржа — постфактум</h3>
+            <p>Собственник принимает решения по ощущениям, пока экономика товара не собрана в одном месте.</p>
+            <span class="pain-tag">ПОТЕРЯ МАРЖИ</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases section-dark" id="cases" aria-labelledby="cases-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">СЦЕНАРИИ ПИЛОТОВ</p>
+          <h2 id="cases-title">Не ИИ ради ИИ.<br>Конкретная работа уходит из ручного режима.</h2>
+        </div>
+        <div class="scenario-layout">
+          <div class="scenario-tabs" role="tablist" aria-label="Сценарии автоматизации">
+            <button id="tab-reconcile" role="tab" aria-selected="true" aria-controls="panel-reconcile" data-scenario="reconcile" type="button">
+              <span>Сверка WB и банка</span><small>Акты, выписки, расхождения</small>
+            </button>
+            <button id="tab-reports" role="tab" aria-selected="false" aria-controls="panel-reports" data-scenario="reports" type="button" tabindex="-1">
+              <span>Отчётность</span><small>Выгрузки, Excel, контроль</small>
+            </button>
+            <button id="tab-agent" role="tab" aria-selected="false" aria-controls="panel-agent" data-scenario="agent" type="button" tabindex="-1">
+              <span>Заявки и документы</span><small>ИИ-агент + передача человеку</small>
+            </button>
+          </div>
+          <div class="scenario-panels">
+            <article class="scenario-panel" id="panel-reconcile" role="tabpanel" aria-labelledby="tab-reconcile" data-panel="reconcile">
+              <div class="scenario-flow">
+                <div><span class="flow-label">ВХОД</span><p>Акт сверки WB + банковская выписка</p></div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div><span class="flow-label">ДО</span><p>Построчное сопоставление в Excel</p></div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-result"><span class="flow-label">ПОСЛЕ</span><p>Реестр совпадений, разбитых платежей и расхождений</p></div>
+              </div>
+              <div class="scenario-footer">
+                <p><strong>Человеку остаётся:</strong> проверить исключения и принять решение по каждой разнице.</p>
+                <p class="metric">МЕТРИКА / ВРЕМЯ ПОИСКА РАСХОЖДЕНИЙ</p>
+              </div>
+            </article>
+            <article class="scenario-panel" id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" data-panel="reports" hidden>
+              <div class="scenario-flow">
+                <div><span class="flow-label">ВХОД</span><p>Выгрузки WB, остатки, реклама и финансы</p></div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div><span class="flow-label">ДО</span><p>Разные таблицы, ручные формулы и версии файлов</p></div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-result"><span class="flow-label">ПОСЛЕ</span><p>Один отчёт по расписанию с контролем отклонений</p></div>
+              </div>
+              <div class="scenario-footer">
+                <p><strong>Человеку остаётся:</strong> разбирать отклонения вместо сборки исходных данных.</p>
+                <p class="metric">МЕТРИКА / ВРЕМЯ ПОДГОТОВКИ ОТЧЁТА</p>
+              </div>
+            </article>
+            <article class="scenario-panel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" data-panel="agent" hidden>
+              <div class="scenario-flow">
+                <div><span class="flow-label">ВХОД</span><p>Обращения в MAX, Telegram, почте + документы</p></div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div><span class="flow-label">ДО</span><p>Менеджер читает, уточняет и переносит данные</p></div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-result"><span class="flow-label">ПОСЛЕ</span><p>Агент собирает данные и готовит результат для подтверждения</p></div>
+              </div>
+              <div class="scenario-footer">
+                <p><strong>Человеку остаётся:</strong> цены, возвраты, споры и любые действия вне согласованных правил.</p>
+                <p class="metric">МЕТРИКА / СКОРОСТЬ ОБРАБОТКИ ОБРАЩЕНИЯ</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagnostic section-light" id="diagnostic" aria-labelledby="diagnostic-title">
+      <div class="shell diagnostic-grid">
+        <div class="diagnostic-intro">
+          <p class="eyebrow dark">ТОЧКА ВХОДА</p>
+          <h2 id="diagnostic-title">Сначала не разработка.<br>Диагностика за <span>9 900 ₽</span>.</h2>
+          <p>За 2–3 дня разбираем один процесс и фиксируем, есть ли вообще смысл его автоматизировать.</p>
+          <a class="button button-dark" href="#contact" data-service="Диагностика процесса — 9 900 ₽">Заказать диагностику</a>
+        </div>
+        <div class="diagnostic-deliverable">
+          <p class="mono">ЧТО ВЫ ПОЛУЧАЕТЕ</p>
+          <ul class="check-list">
+            <li>Схему текущего процесса без общих слов про «цифровизацию».</li>
+            <li>Расчёт повторяемости и ручных трудозатрат.</li>
+            <li>Границы: что можно отдать системе, что оставить человеку.</li>
+            <li>Метрику, по которой проверим результат пилота.</li>
+            <li>ТЗ с фиксированным объёмом, сроком и ценой.</li>
+          </ul>
+          <p class="honest-note">Если хватит готового сервиса или простого скрипта — предложу именно его. Если автоматизация не окупится, разработку не предлагаю.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing section-dark" id="pricing" aria-labelledby="pricing-title">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <p class="eyebrow">ПИЛОТЫ С ГРАНИЦАМИ</p>
+          <h2 id="pricing-title">Один процесс.<br>Фиксированный объём.<br>Измеримый результат.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-block">
+            <p class="price-kicker">ФАЙЛОВАЯ АВТОМАТИЗАЦИЯ</p>
+            <h3>Сверка или отчёт</h3>
+            <p class="price">от 29 000 ₽</p>
+            <p class="price-term">пилот за 7 дней</p>
+            <ul>
+              <li>Один набор исходных файлов</li>
+              <li>Один рабочий реестр или отчёт</li>
+              <li>Проверка на ваших данных</li>
+              <li>Инструкция и передача результата</li>
+            </ul>
+            <a class="text-link" href="#contact" data-service="Файловая автоматизация — от 29 000 ₽">Обсудить задачу <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="price-block">
+            <p class="price-kicker">ИИ-АГЕНТ</p>
+            <h3>Заявки или документы</h3>
+            <p class="price">от 49 000 ₽</p>
+            <p class="price-term">пилот за 7–14 дней</p>
+            <ul>
+              <li>Один сценарий и один канал</li>
+              <li>База знаний и правила работы</li>
+              <li>Передача сложных случаев человеку</li>
+              <li>Журнал действий и проверочные примеры</li>
+            </ul>
+            <a class="text-link" href="#contact" data-service="ИИ-агент — от 49 000 ₽">Обсудить сценарий <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="pricing-notes">
+          <p><strong>Разовая техническая сверка акта WB с банком — 4 900 ₽.</strong> Один акт и одна выписка, без бухгалтерских заключений.</p>
+          <p><strong>Сопровождение — от 7 900 ₽/мес.</strong> До 3 часов работы. Новые сценарии и доработки оцениваются отдельно.</p>
+          <p><strong>1С:</strong> типовую настройку и доработку конфигураций не продаю. Такие задачи — только через профильного специалиста после диагностики.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="not-fit section-light" aria-labelledby="not-fit-title">
+      <div class="shell not-fit-grid">
+        <div>
+          <p class="eyebrow dark">ЧЕСТНАЯ КВАЛИФИКАЦИЯ</p>
+          <h2 id="not-fit-title">Когда я вам<br>не нужен.</h2>
+        </div>
+        <ul class="not-fit-list">
+          <li><strong>Операций мало.</strong> Сотрудник справляется без задержек, а автоматизация окупится только через несколько лет.</li>
+          <li><strong>Каждый случай уникален.</strong> Нет повторяемых правил и понятного результата.</li>
+          <li><strong>Нет данных.</strong> Нечего передать на проверку, а доступы и ответственный не определены.</li>
+          <li><strong>Готовый сервис уже решает задачу.</strong> Не буду продавать разработку там, где достаточно подписки.</li>
+          <li><strong>Нужна типовая 1С.</strong> Здесь нужен профильный интегратор, а не ИИ-надстройка.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="process section-dark" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">ПОРЯДОК РАБОТЫ</p>
+          <h2 id="process-title">От боли к работающему пилоту.<br>Без полугодового внедрения.</h2>
+        </div>
+        <ol class="process-list">
+          <li><span class="process-number">01</span><h3>20 минут</h3><p>Уточняем операцию, объём, данные и желаемый результат. Бесплатно.</p></li>
+          <li><span class="process-number">02</span><h3>Диагностика</h3><p>Фиксируем процесс, метрику, границы и стоимость пилота.</p></li>
+          <li><span class="process-number">03</span><h3>Пилот</h3><p>Делаем один сценарий и проверяем на ваших реальных примерах.</p></li>
+          <li><span class="process-number">04</span><h3>Замер</h3><p>Сравниваем с исходным процессом и решаем, развивать ли результат.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about section-light" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="about-signature" aria-hidden="true">НГ<span>/</span></div>
+        <div>
+          <p class="eyebrow dark">КТО ДЕЛАЕТ</p>
+          <h2 id="about-title">Николай Гончаров.<br>Предприниматель и разработчик.</h2>
+          <p>Два года в экосистеме маркетплейсов: сначала собственная торговля, затем анализ и консультации селлеров. Пишу на Python и FastAPI, собираю ИИ-агентов и ботов, работаю с API, парсингом, файлами и отчётами.</p>
+          <p>Сам делаю диагностику, файловую автоматизацию и агентов. Не обещаю команду и не продаю компетенции, которых у меня нет: бухгалтерские заключения остаются за вашим бухгалтером, юридические споры и доработка 1С — за профильными специалистами.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section-light" aria-labelledby="faq-title">
+      <div class="shell faq-grid">
+        <div>
+          <p class="eyebrow dark">ДО СТАРТА</p>
+          <h2 id="faq-title">Частые вопросы.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Нужны ли доступы к WB, банку и 1С?</summary>
+            <p>Для первичного разбора достаточно описания процесса и обезличенных примеров файлов. Доступы нужны не всегда: зависит от пилота. Пароли и реквизиты не отправляйте через форму на сайте.</p>
+          </details>
+          <details>
+            <summary>Вы делаете бухгалтерскую сверку и внедрение 1С?</summary>
+            <p>Нет. Я делаю техническую обработку файлов, сверку данных и автоматизацию. Бухгалтерские выводы остаются за вашим специалистом. Доработка конфигураций 1С выполняется отдельным профильным специалистом.</p>
+          </details>
+          <details>
+            <summary>Что, если готовый сервис окажется дешевле?</summary>
+            <p>Тогда рекомендую его. На диагностике отдельно проверяем, оправдана ли собственная разработка.</p>
+          </details>
+          <details>
+            <summary>Как измеряется результат?</summary>
+            <p>До старта фиксируем исходную точку: время операции, количество ошибок, скорость обработки или другую подходящую метрику. Затем проверяем пилот на согласованном наборе реальных примеров.</p>
+          </details>
+          <details>
+            <summary>Что происходит с данными?</summary>
+            <p>Для разбора используем минимально необходимый и по возможности обезличенный набор. До пилота отдельно согласуем источники, доступы, используемые модели и порядок хранения данных.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section-dark" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">ПЕРВЫЙ ШАГ</p>
+          <h2 id="contact-title">Какая операция достаёт больше всего?</h2>
+          <p>Опишите её своими словами. Форма скопирует готовую заявку и откроет мой MAX — вам останется вставить текст в чат.</p>
+          <div class="contact-direct">
+            <span class="mono">МОЖНО СРАЗУ В MAX</span>
+            <a href="https://max.ru/u/f9LHodD0cOKgNWAXPgnWRoDgSmgnDBWS-pU5c5jHTduyMP9F0iSC8VgnfkY" target="_blank" rel="noopener noreferrer">Николай Гончаров <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <form class="lead-form" id="leadForm" action="https://max.ru/u/f9LHodD0cOKgNWAXPgnWRoDgSmgnDBWS-pU5c5jHTduyMP9F0iSC8VgnfkY" method="get" target="_blank" novalidate>
+          <div class="field">
+            <label for="name">Как к вам обращаться</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Имя" required>
+            <span class="field-error" id="nameError"></span>
+          </div>
+          <div class="field">
+            <label for="service">Что хотите обсудить</label>
+            <select id="service" name="service">
+              <option>Пока не знаю — нужен разбор</option>
+              <option>Диагностика процесса — 9 900 ₽</option>
+              <option>Разовая сверка акта WB — 4 900 ₽</option>
+              <option>Файловая автоматизация — от 29 000 ₽</option>
+              <option>ИИ-агент — от 49 000 ₽</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="process">Какой процесс занимает время?</label>
+            <textarea id="process" name="process" rows="4" placeholder="Например: каждую неделю вручную сопоставляем акт WB с банковской выпиской" required></textarea>
+            <span class="field-error" id="processError"></span>
+          </div>
+          <div class="field">
+            <label for="volume">Объём или повторяемость <span>необязательно</span></label>
+            <input id="volume" name="volume" type="text" placeholder="Например: 2 раза в неделю, около 4 часов">
+          </div>
+          <button class="button form-submit" type="submit">Скопировать заявку и открыть MAX</button>
+          <p class="form-privacy">Данные формы не отправляются на сервер. Текст копируется на вашем устройстве, после чего открывается MAX.</p>
+          <div class="form-result" id="formResult" role="status" hidden>
+            <strong>Заявка скопирована.</strong>
+            <p>Вставьте текст в открывшийся чат MAX. Если новая вкладка не открылась, используйте кнопку ниже.</p>
+            <a class="button button-dark" href="https://max.ru/u/f9LHodD0cOKgNWAXPgnWRoDgSmgnDBWS-pU5c5jHTduyMP9F0iSC8VgnfkY" target="_blank" rel="noopener noreferrer">Открыть MAX ещё раз</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-dark">
+    <div class="shell footer-inner">
+      <p>ОПЕРАЦИОНКА WB / НИКОЛАЙ ГОНЧАРОВ</p>
+      <p>Независимая услуга. Не является официальным сайтом Wildberries.</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
